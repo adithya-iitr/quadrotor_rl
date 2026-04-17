@@ -1,0 +1,14 @@
+{
+  "package_name": "quadrotor_rl_msgs",
+  "output_dir": "/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs/rosidl_generator_type_description/quadrotor_rl_msgs",
+  "idl_tuples": [
+    "/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs/rosidl_adapter/quadrotor_rl_msgs:msg/State.idl",
+    "/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs/rosidl_adapter/quadrotor_rl_msgs:msg/Reward.idl",
+    "/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs/rosidl_adapter/quadrotor_rl_msgs:msg/Action.idl"
+  ],
+  "include_paths": [
+    "std_msgs:/opt/ros/jazzy/share/std_msgs",
+    "builtin_interfaces:/opt/ros/jazzy/share/builtin_interfaces",
+    "geometry_msgs:/opt/ros/jazzy/share/geometry_msgs"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "package_name": "quadrotor_rl_msgs",
+  "non_idl_tuples": [
+    "/home/acer/lbp_ws/src/quadrotor_rl_msgs:msg/State.msg",
+    "/home/acer/lbp_ws/src/quadrotor_rl_msgs:msg/Reward.msg",
+    "/home/acer/lbp_ws/src/quadrotor_rl_msgs:msg/Action.msg"
+  ]
+}

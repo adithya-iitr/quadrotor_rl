@@ -1,0 +1,21 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/action__type_support.cpp.o"
+  "CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/action__type_support.cpp.o.d"
+  "CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/reward__type_support.cpp.o"
+  "CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/reward__type_support.cpp.o.d"
+  "CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/state__type_support.cpp.o"
+  "CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/state__type_support.cpp.o.d"
+  "libquadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.pdb"
+  "libquadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.so"
+  "rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/action__rosidl_typesupport_introspection_cpp.hpp"
+  "rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/action__type_support.cpp"
+  "rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/reward__rosidl_typesupport_introspection_cpp.hpp"
+  "rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/reward__type_support.cpp"
+  "rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/state__rosidl_typesupport_introspection_cpp.hpp"
+  "rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/state__type_support.cpp"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

@@ -1,0 +1,308 @@
+[0.006s] Invoking command in '/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs': CMAKE_PREFIX_PATH=/opt/ros/jazzy:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/acer/lbp_ws/src/quadrotor_rl_msgs -DCMAKE_INSTALL_PREFIX=/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs
+[0.042s] -- The C compiler identification is GNU 13.3.0
+[0.073s] -- The CXX compiler identification is GNU 13.3.0
+[0.083s] -- Detecting C compiler ABI info
+[0.132s] -- Detecting C compiler ABI info - done
+[0.136s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.136s] -- Detecting C compile features
+[0.137s] -- Detecting C compile features - done
+[0.143s] -- Detecting CXX compiler ABI info
+[0.193s] -- Detecting CXX compiler ABI info - done
+[0.198s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.198s] -- Detecting CXX compile features
+[0.198s] -- Detecting CXX compile features - done
+[0.199s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.285s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.334s] -- Found rosidl_default_generators: 1.6.0 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+[0.336s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.360s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.380s] -- Found rosidl_adapter: 4.6.7 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+[0.381s] -- Found std_msgs: 5.3.7 (/opt/ros/jazzy/share/std_msgs/cmake)
+[0.397s] -- Found geometry_msgs: 5.3.7 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[0.761s] -- Found ament_cmake_ros: 0.12.0 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+[1.042s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.433s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.434s] -- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+[1.509s] -- Found PythonExtra: /usr/bin/python3  
+[1.799s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed 
+[1.857s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.860s] -- Configuring done (1.8s)
+[1.879s] -- Generating done (0.0s)
+[1.885s] -- Build files have been written to: /home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs
+[1.891s] Invoked command in '/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/jazzy:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/acer/lbp_ws/src/quadrotor_rl_msgs -DCMAKE_INSTALL_PREFIX=/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs
+[1.891s] Invoking command in '/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs': CMAKE_PREFIX_PATH=/opt/ros/jazzy:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs -- -j28 -l28
+[1.923s] [  1%] [34m[1mGenerating type hashes for ROS interfaces[0m
+[1.925s] [  3%] [34m[1mGenerating Rust code for ROS interfaces[0m
+[1.931s] [  3%] Built target ament_cmake_python_copy_quadrotor_rl_msgs
+[2.039s] running egg_info
+[2.040s] creating quadrotor_rl_msgs.egg-info
+[2.041s] [  3%] Built target quadrotor_rl_msgs__rosidl_generator_type_description
+[2.049s] [  5%] [34m[1mGenerating C code for ROS interfaces[0m
+[2.049s] writing quadrotor_rl_msgs.egg-info/PKG-INFO
+[2.049s] writing dependency_links to quadrotor_rl_msgs.egg-info/dependency_links.txt
+[2.049s] writing top-level names to quadrotor_rl_msgs.egg-info/top_level.txt
+[2.049s] writing manifest file 'quadrotor_rl_msgs.egg-info/SOURCES.txt'
+[2.053s] [  5%] Built target quadrotor_rl_msgs__rs
+[2.054s] [  7%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[2.078s] reading manifest file 'quadrotor_rl_msgs.egg-info/SOURCES.txt'
+[2.079s] writing manifest file 'quadrotor_rl_msgs.egg-info/SOURCES.txt'
+[2.094s] [  7%] Built target ament_cmake_python_build_quadrotor_rl_msgs_egg
+[2.204s] [  7%] Built target quadrotor_rl_msgs__cpp
+[2.234s] [ 10%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/action__functions.c.o[0m
+[2.235s] [ 10%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/action__description.c.o[0m
+[2.235s] [ 12%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/reward__type_support.c.o[0m
+[2.235s] [ 14%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/state__functions.c.o[0m
+[2.235s] [ 16%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/action__type_support.c.o[0m
+[2.235s] [ 18%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/reward__functions.c.o[0m
+[2.235s] [ 20%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/state__description.c.o[0m
+[2.235s] [ 21%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/state__type_support.c.o[0m
+[2.235s] [ 23%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_c.dir/rosidl_generator_c/quadrotor_rl_msgs/msg/detail/reward__description.c.o[0m
+[2.259s] [ 25%] [32m[1mLinking C shared library libquadrotor_rl_msgs__rosidl_generator_c.so[0m
+[2.282s] [ 25%] Built target quadrotor_rl_msgs__rosidl_generator_c
+[2.288s] [ 32%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[2.288s] [ 32%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[2.288s] [ 32%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[2.288s] [ 32%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[2.289s] [ 34%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[2.289s] [ 36%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[2.420s] [ 38%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/quadrotor_rl_msgs/msg/state__type_support.cpp.o[0m
+[2.422s] [ 40%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/quadrotor_rl_msgs/msg/reward__type_support.cpp.o[0m
+[2.423s] [ 41%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/quadrotor_rl_msgs/msg/action__type_support.cpp.o[0m
+[2.427s] [ 43%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/quadrotor_rl_msgs/msg/state__type_support.cpp.o[0m
+[2.429s] [ 45%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/quadrotor_rl_msgs/msg/reward__type_support.cpp.o[0m
+[2.430s] [ 47%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/quadrotor_rl_msgs/msg/action__type_support.cpp.o[0m
+[2.433s] [ 50%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/quadrotor_rl_msgs/msg/detail/state__type_support.c.o[0m
+[2.433s] [ 50%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/quadrotor_rl_msgs/msg/detail/reward__type_support.c.o[0m
+[2.434s] [ 52%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/quadrotor_rl_msgs/msg/detail/action__type_support.c.o[0m
+[2.438s] [ 58%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/reward__type_support.cpp.o[0m
+[2.438s] [ 58%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/state__type_support.cpp.o[0m
+[2.438s] [ 58%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/quadrotor_rl_msgs/msg/detail/action__type_support.cpp.o[0m
+[2.447s] [ 60%] [32m[1mLinking CXX shared library libquadrotor_rl_msgs__rosidl_typesupport_c.so[0m
+[2.463s] [ 61%] [32m[1mLinking C shared library libquadrotor_rl_msgs__rosidl_typesupport_introspection_c.so[0m
+[2.464s] [ 67%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/quadrotor_rl_msgs/msg/detail/action__type_support_c.cpp.o[0m
+[2.464s] [ 67%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/quadrotor_rl_msgs/msg/detail/reward__type_support_c.cpp.o[0m
+[2.464s] [ 67%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/quadrotor_rl_msgs/msg/detail/state__type_support_c.cpp.o[0m
+[2.483s] [ 67%] Built target quadrotor_rl_msgs__rosidl_typesupport_c
+[2.483s] [ 70%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/quadrotor_rl_msgs/msg/detail/dds_fastrtps/action__type_support.cpp.o[0m
+[2.483s] [ 70%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/quadrotor_rl_msgs/msg/detail/dds_fastrtps/reward__type_support.cpp.o[0m
+[2.485s] [ 72%] [32mBuilding CXX object CMakeFiles/quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/quadrotor_rl_msgs/msg/detail/dds_fastrtps/state__type_support.cpp.o[0m
+[2.488s] [ 72%] Built target quadrotor_rl_msgs__rosidl_typesupport_introspection_c
+[2.577s] [ 74%] [32m[1mLinking CXX shared library libquadrotor_rl_msgs__rosidl_typesupport_cpp.so[0m
+[2.607s] [ 74%] Built target quadrotor_rl_msgs__rosidl_typesupport_cpp
+[2.683s] [ 76%] [32m[1mLinking CXX shared library libquadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.so[0m
+[2.729s] [ 76%] Built target quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp
+[2.734s] [ 78%] [32m[1mLinking CXX shared library libquadrotor_rl_msgs__rosidl_typesupport_fastrtps_c.so[0m
+[2.744s] [ 80%] [32m[1mLinking CXX shared library libquadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp.so[0m
+[2.773s] [ 80%] Built target quadrotor_rl_msgs__rosidl_typesupport_fastrtps_c
+[2.784s] [ 80%] Built target quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp
+[2.795s] [ 80%] Built target quadrotor_rl_msgs
+[2.812s] [ 81%] [34m[1mGenerating Python code for ROS interfaces[0m
+[3.017s] [ 81%] Built target quadrotor_rl_msgs__py
+[3.030s] [ 83%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_py.dir/rosidl_generator_py/quadrotor_rl_msgs/msg/_action_s.c.o[0m
+[3.031s] [ 85%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_py.dir/rosidl_generator_py/quadrotor_rl_msgs/msg/_state_s.c.o[0m
+[3.031s] [ 87%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs__rosidl_generator_py.dir/rosidl_generator_py/quadrotor_rl_msgs/msg/_reward_s.c.o[0m
+[3.098s] [ 89%] [32m[1mLinking C shared library libquadrotor_rl_msgs__rosidl_generator_py.so[0m
+[3.124s] [ 89%] Built target quadrotor_rl_msgs__rosidl_generator_py
+[3.136s] [ 90%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/quadrotor_rl_msgs/_quadrotor_rl_msgs_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[3.137s] [ 92%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/quadrotor_rl_msgs/_quadrotor_rl_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[3.138s] [ 94%] [32mBuilding C object CMakeFiles/quadrotor_rl_msgs_s__rosidl_typesupport_c.dir/rosidl_generator_py/quadrotor_rl_msgs/_quadrotor_rl_msgs_s.ep.rosidl_typesupport_c.c.o[0m
+[3.187s] [ 96%] [32m[1mLinking C shared module rosidl_generator_py/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c.so[0m
+[3.193s] [ 98%] [32m[1mLinking C shared module rosidl_generator_py/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_c.so[0m
+[3.193s] [100%] [32m[1mLinking C shared module rosidl_generator_py/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c.so[0m
+[3.206s] [100%] Built target quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c
+[3.212s] [100%] Built target quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c
+[3.212s] [100%] Built target quadrotor_rl_msgs_s__rosidl_typesupport_c
+[3.217s] Invoked command in '/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/jazzy:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs -- -j28 -l28
+[3.222s] Invoking command in '/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs': CMAKE_PREFIX_PATH=/opt/ros/jazzy:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs
+[3.229s] -- Install configuration: ""
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/ament_index/resource_index/rosidl_interfaces/quadrotor_rl_msgs
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/State.json
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/Reward.json
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/Action.json
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/state.h
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/action.h
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__type_support.h
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__functions.h
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__type_support.c
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__functions.h
+[3.229s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__functions.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__type_support.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__description.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__struct.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__functions.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__struct.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__functions.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__description.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__functions.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__type_support.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__type_support.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__struct.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__type_support.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__description.c
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/reward.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/rosidl_generator_c__visibility_control.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/library_path.sh
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/library_path.dsv
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_generator_c.so
+[3.230s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_generator_c.so" to ""
+[3.230s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs
+[3.230s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg
+[3.230s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__rosidl_typesupport_fastrtps_c.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__rosidl_typesupport_fastrtps_c.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__rosidl_typesupport_fastrtps_c.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[3.230s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_fastrtps_c.so
+[3.231s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_fastrtps_c.so" to ""
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__type_support.c
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__rosidl_typesupport_introspection_c.h
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__rosidl_typesupport_introspection_c.h
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__rosidl_typesupport_introspection_c.h
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__type_support.c
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__type_support.c
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_introspection_c.so
+[3.231s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_introspection_c.so" to ""
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_c.so
+[3.231s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_c.so" to ""
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/reward.hpp
+[3.231s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__traits.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__builder.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__traits.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__type_support.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__traits.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__struct.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__builder.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__builder.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__struct.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__type_support.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__struct.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__type_support.hpp
+[3.231s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/state.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/action.hpp
+[3.232s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs
+[3.232s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg
+[3.232s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__rosidl_typesupport_fastrtps_cpp.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/dds_fastrtps
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__rosidl_typesupport_fastrtps_cpp.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__rosidl_typesupport_fastrtps_cpp.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp.so
+[3.232s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""
+[3.232s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs
+[3.232s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg
+[3.232s] -- Up-to-date: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__type_support.cpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__rosidl_typesupport_introspection_cpp.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/action__rosidl_typesupport_introspection_cpp.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__type_support.cpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/state__type_support.cpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/include/quadrotor_rl_msgs/quadrotor_rl_msgs/msg/detail/reward__rosidl_typesupport_introspection_cpp.hpp
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.so
+[3.232s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_introspection_cpp.so" to ""
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_cpp.so
+[3.232s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_typesupport_cpp.so" to ""
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/pythonpath.sh
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/pythonpath.dsv
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs-0.1.0-py3.12.egg-info
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs-0.1.0-py3.12.egg-info/dependency_links.txt
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs-0.1.0-py3.12.egg-info/PKG-INFO
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs-0.1.0-py3.12.egg-info/SOURCES.txt
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs-0.1.0-py3.12.egg-info/top_level.txt
+[3.232s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/_quadrotor_rl_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/_quadrotor_rl_msgs_s.ep.rosidl_typesupport_c.c
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_reward_s.c
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_state.py
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_action_s.c
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_action.py
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/__init__.py
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_state_s.c
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_reward.py
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/__init__.py
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c.so
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/_quadrotor_rl_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c.so
+[3.233s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_c.so
+[3.256s] Listing '/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs'...
+[3.257s] Compiling '/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/__init__.py'...
+[3.257s] Listing '/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg'...
+[3.257s] Compiling '/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/__init__.py'...
+[3.257s] Compiling '/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_action.py'...
+[3.257s] Compiling '/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_reward.py'...
+[3.257s] Compiling '/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/msg/_state.py'...
+[3.259s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c.so
+[3.259s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c.so" to ""
+[3.259s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c.so
+[3.259s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c.so" to ""
+[3.259s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_c.so
+[3.259s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/python3.12/site-packages/quadrotor_rl_msgs/quadrotor_rl_msgs_s__rosidl_typesupport_c.so" to ""
+[3.259s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_generator_py.so
+[3.260s] -- Set non-toolchain portion of runtime path of "/home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/lib/libquadrotor_rl_msgs__rosidl_generator_py.so" to ""
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/ament_index/resource_index/rust_packages/quadrotor_rl_msgs
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust/Cargo.toml
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust/build.rs
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust/src
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust/src/msg.rs
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust/src/msg
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust/src/msg/rmw.rs
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/rust/src/lib.rs
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/State.idl
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/Reward.idl
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/Action.idl
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/State.msg
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/Reward.msg
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/msg/Action.msg
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/ament_index/resource_index/package_run_dependencies/quadrotor_rl_msgs
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/ament_index/resource_index/parent_prefix_path/quadrotor_rl_msgs
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/ament_prefix_path.sh
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/ament_prefix_path.dsv
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/path.sh
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/environment/path.dsv
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/local_setup.bash
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/local_setup.sh
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/local_setup.zsh
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/local_setup.dsv
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/package.dsv
+[3.260s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/ament_index/resource_index/packages/quadrotor_rl_msgs
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_generator_cExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_generator_cExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_introspection_cExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_cExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_generator_cppExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_cppExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_generator_pyExport.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/export_quadrotor_rl_msgs__rosidl_generator_pyExport-noconfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/rosidl_cmake-extras.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgsConfig.cmake
+[3.261s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/cmake/quadrotor_rl_msgsConfig-version.cmake
+[3.262s] -- Installing: /home/acer/lbp_ws/src/quadrotor_rl_msgs/install/quadrotor_rl_msgs/share/quadrotor_rl_msgs/package.xml
+[3.263s] Invoked command in '/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/jazzy:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs

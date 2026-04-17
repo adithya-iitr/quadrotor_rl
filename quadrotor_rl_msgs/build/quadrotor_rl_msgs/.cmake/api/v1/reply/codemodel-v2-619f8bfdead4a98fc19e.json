@@ -1,0 +1,267 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-4263c6360e908e0d7148.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						15,
+						16,
+						17,
+						18,
+						19
+					]
+				},
+				{
+					"build" : "quadrotor_rl_msgs__py",
+					"jsonFile" : "directory-quadrotor_rl_msgs__py-0302741635209d3d3bc2.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "build/quadrotor_rl_msgs/quadrotor_rl_msgs__py",
+					"targetIndexes" : 
+					[
+						4
+					]
+				},
+				{
+					"build" : "quadrotor_rl_msgs__rs",
+					"jsonFile" : "directory-quadrotor_rl_msgs__rs-57e976a65ef3682f888b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "build/quadrotor_rl_msgs/quadrotor_rl_msgs__rs",
+					"targetIndexes" : 
+					[
+						14
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2
+					],
+					"name" : "quadrotor_rl_msgs",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_build_quadrotor_rl_msgs_egg::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_build_quadrotor_rl_msgs_egg-93d7a478ae3ad9335dc4.json",
+					"name" : "ament_cmake_python_build_quadrotor_rl_msgs_egg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ament_cmake_python_copy_quadrotor_rl_msgs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ament_cmake_python_copy_quadrotor_rl_msgs-481f543fae9b61d13afc.json",
+					"name" : "ament_cmake_python_copy_quadrotor_rl_msgs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs-fb214de61baa18df86a7.json",
+					"name" : "quadrotor_rl_msgs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__cpp-52fe6eb7089fe15da211.json",
+					"name" : "quadrotor_rl_msgs__cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "quadrotor_rl_msgs__py::@2d10060a9426b0fefffc",
+					"jsonFile" : "target-quadrotor_rl_msgs__py-a4d2cc43df7b8728604f.json",
+					"name" : "quadrotor_rl_msgs__py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_generator_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_generator_c-9549ac42046155a3e2de.json",
+					"name" : "quadrotor_rl_msgs__rosidl_generator_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_generator_py::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_generator_py-de3848f4af8e7add1fda.json",
+					"name" : "quadrotor_rl_msgs__rosidl_generator_py",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_generator_type_description::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_generator_type_description-e02df8803d36719a9c50.json",
+					"name" : "quadrotor_rl_msgs__rosidl_generator_type_description",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_typesupport_c-7061f53a15e82526af59.json",
+					"name" : "quadrotor_rl_msgs__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_typesupport_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_typesupport_cpp-fbb410f22f0ea0577220.json",
+					"name" : "quadrotor_rl_msgs__rosidl_typesupport_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_typesupport_fastrtps_c-9a24b0d1a5d94032f571.json",
+					"name" : "quadrotor_rl_msgs__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp-e693928a7d1023daec84.json",
+					"name" : "quadrotor_rl_msgs__rosidl_typesupport_fastrtps_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_typesupport_introspection_c-c3f25d9d9255da6db0c9.json",
+					"name" : "quadrotor_rl_msgs__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp-39ff8cee2e2074daa387.json",
+					"name" : "quadrotor_rl_msgs__rosidl_typesupport_introspection_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "quadrotor_rl_msgs__rs::@cba4077f19fb0f215099",
+					"jsonFile" : "target-quadrotor_rl_msgs__rs-b906963d78daa6ef67c6.json",
+					"name" : "quadrotor_rl_msgs__rs",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs_s__rosidl_typesupport_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs_s__rosidl_typesupport_c-d599c35ada5b615594a0.json",
+					"name" : "quadrotor_rl_msgs_s__rosidl_typesupport_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c-c993a2ce6ceacece2f94.json",
+					"name" : "quadrotor_rl_msgs_s__rosidl_typesupport_fastrtps_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c-52d6ef1e3a2d4479d4fb.json",
+					"name" : "quadrotor_rl_msgs_s__rosidl_typesupport_introspection_c",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "quadrotor_rl_msgs_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-quadrotor_rl_msgs_uninstall-a5c8d5a323430133280b.json",
+					"name" : "quadrotor_rl_msgs_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-6177d364bf4c3cfbcd81.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/acer/lbp_ws/src/quadrotor_rl_msgs/build/quadrotor_rl_msgs",
+		"source" : "/home/acer/lbp_ws/src/quadrotor_rl_msgs"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

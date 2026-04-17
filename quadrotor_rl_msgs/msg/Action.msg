@@ -1,0 +1,10 @@
+# quadrotor_rl_msgs/msg/Action.msg
+bool use_attitude_mode
+float32 roll_cmd
+float32 pitch_cmd
+float32 yaw_rate_cmd
+float32 thrust_cmd
+float32 thrust_0
+float32 thrust_1
+float32 thrust_2
+float32 thrust_3

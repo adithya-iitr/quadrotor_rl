@@ -1,0 +1,28 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from quadrotor_rl_msgs/msg/Action.msg
+// generated code does not contain a copyright notice
+
+
+module quadrotor_rl_msgs {
+  module msg {
+    struct Action {
+      boolean use_attitude_mode;
+
+      float roll_cmd;
+
+      float pitch_cmd;
+
+      float yaw_rate_cmd;
+
+      float thrust_cmd;
+
+      float thrust_0;
+
+      float thrust_1;
+
+      float thrust_2;
+
+      float thrust_3;
+    };
+  };
+};
