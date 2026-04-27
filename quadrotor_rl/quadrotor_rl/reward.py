@@ -1,206 +1,265 @@
 """
-reward.py  –  Modular reward functions for QuadrotorEnv
-========================================================
-Each component is a standalone function so you can mix-and-match,
-tune weights, or swap entire strategies without touching env.py.
+reward.py — v16
+================
 
-Usage (inside env.py or directly):
-    from quadrotor_rl.reward import RewardConfig, compute_reward
-    cfg    = RewardConfig()
-    reward, breakdown = compute_reward(state, cfg)
+CHANGES FROM v15
+────────────────
+NEW: r_accel — physical acceleration penalty (inspired by Yang et al. 2023)
+  The paper (Yang et al., J. Intell. Robot. Syst. 2023) uses:
+    ra = -|ax| - |ayaw|
+  where ax is actual forward acceleration and ayaw is yaw angular acceleration.
+  The motivation: fast UAV response to instructions causes jerking during
+  unfamiliar states.  Penalising actual angular rates (not just action deltas)
+  directly shapes the physical flight behaviour.
+
+  Implementation: we penalise:
+    • ||angular_velocity||  — roll/pitch/yaw rate from odometry
+      High angular rate = aggressive attitude change = physically violent motion
+    • ||linear_accel||      — from IMU delta_velocity
+      High linear accel = aggressive thrust change = overshoot and undershoot
+
+  This is COMPLEMENTARY to r_jerk (which penalises command-space changes).
+  r_jerk teaches the policy to issue smooth commands.
+  r_accel teaches the policy to avoid states where physical motion is violent,
+  even if commands were technically smooth (e.g. inertia-driven overshoot).
+
+  Both terms pass through RewardState via two new fields:
+    angular_velocity: np.ndarray   (rad/s, 3-vector, from odom.angular_velocity)
+    lin_acceleration: np.ndarray   (m/s², 3-vector, from imu.delta_velocity / dt)
+  Either can be None (zeroed out) if the sensor data is unavailable.
+
+TERMS
+─────
+r_progress    Distance-gated progress (v15 design: free near goal, penalised far)
+r_direction   Velocity–goal alignment bonus
+r_jerk        −jerk_scale × ‖action[t] − action[t−1]‖  (command smoothness)
+r_accel       −accel_ang_scale × ‖ω‖ − accel_lin_scale × ‖a‖  (physical violence)
+r_alt_hold    Altitude-hold shaping (vanishes near goal)
+r_step        Constant anti-hover step penalty
+r_terminal    +goal_bonus / +crash_penalty
+
+TERMINAL CONDITIONS
+───────────────────
+  goal_reached    dist < goal_radius (1.0 m)
+  collision       nearest_obstacle < 0.45 m  (after grace steps)
+  inverted        |roll| or |pitch| > 45°
+  alt_violated    alt < 0.20 m  or  alt > 8.0 m  (after grace steps)
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, Tuple
+from typing import Dict, Tuple, Optional
 import math
 import numpy as np
 
 
-# ──────────────────────────────────────────────
-# Configuration dataclass (easy to serialise to YAML/JSON)
-# ──────────────────────────────────────────────
+# ════════════════════════════════════════════════════════════
+# Config
+# ════════════════════════════════════════════════════════════
 
 @dataclass
 class RewardConfig:
-    # Progress
-    progress_scale:       float = 2.0    # reward per metre closer to goal
+    # ── Terminal geometry ──────────────────────────────────
+    goal_radius:           float = 1.00
+    collision_radius:      float = 0.45
+    inversion_limit_deg:   float = 45.0
+    min_alt:               float = 0.20
+    max_alt:               float = 8.0
 
-    # Goal bonus
-    goal_bonus:           float = 100.0
-    goal_radius:          float = 0.4    # metres
+    skip_terminal_early_steps: int = 10
 
-    # Collision
-    collision_penalty:    float = -100.0
-    collision_radius:     float = 0.25   # metres (minimum LiDAR range)
+    # ── Progress shaping ───────────────────────────────────
+    progress_scale:     float = 80.0
+    goal_norm:          float = 6.0
 
-    # Proximity soft penalty
-    proximity_threshold:  float = 1.5    # metres – start penalising below this
-    proximity_scale:      float = 0.5    # multiplied by (1 - range/threshold)
+    # Distance-gated retreat multiplier (v15)
+    retreat_multiplier:   float = 2.0
+    retreat_free_radius:  float = 2.0   # m — no asymmetry inside this sphere
 
-    # Altitude
-    min_alt:              float = 0.3    # metres
-    max_alt:              float = 15.0
-    alt_penalty:          float = -5.0
+    # ── Terminal rewards ───────────────────────────────────
+    goal_bonus:    float =  200.0
+    crash_penalty: float = -120.0
 
-    # Action smoothness
-    smoothness_scale:     float = -0.05  # penalise large action deltas
-    max_action_delta:     float = 0.4    # normalise deltas against this
+    # ── Step penalty ───────────────────────────────────────
+    step_penalty: float = -0.15
 
-    # Heading alignment
-    heading_scale:        float = 0.3    # bonus for facing the goal
+    # ── Directional velocity bonus ─────────────────────────
+    direction_scale:     float = 1.50
+    direction_min_speed: float = 0.08
+    direction_max_speed: float = 1.0
 
-    # Time cost
-    time_penalty:         float = -0.01  # per step
+    # ── Altitude-hold shaping ──────────────────────────────
+    alt_hold_scale: float = 3.0
 
-    # Velocity bonus (reward moving fast toward goal)
-    velocity_scale:       float = 0.5
+    # ── Command-space jerk penalty ─────────────────────────
+    jerk_scale: float = 0.10
 
+    # ── Physical acceleration penalty (v16 NEW) ────────────
+    # Penalises actual angular rates and linear accelerations.
+    # These are independent of the commanded action — they capture
+    # inertia-driven overshoot and violent attitude changes.
+    #
+    # accel_ang_scale: penalty per rad/s of angular rate.
+    #   Typical hover: ||ω|| ≈ 0.1–0.3 rad/s → penalty ≈ 0.01–0.03/step
+    #   Aggressive flip/dive: ||ω|| ≈ 2–5 rad/s → penalty ≈ 0.2–0.5/step
+    accel_ang_scale: float = 0.08
 
-# ──────────────────────────────────────────────
-# Individual reward components
-# ──────────────────────────────────────────────
-
-def r_progress(dist: float, prev_dist: float, scale: float) -> float:
-    """Reward proportional to distance reduction toward goal."""
-    if prev_dist is None:
-        return 0.0
-    delta = prev_dist - dist
-    return scale * delta
-
-
-def r_goal_reached(dist: float, bonus: float, radius: float) -> Tuple[float, bool]:
-    """Large bonus + done flag when within goal radius."""
-    reached = dist < radius
-    return (bonus if reached else 0.0), reached
-
-
-def r_collision(min_lidar_range: float,
-                penalty: float,
-                threshold: float) -> Tuple[float, bool]:
-    """Hard penalty + done flag when LiDAR minimum is below threshold."""
-    hit = min_lidar_range < threshold
-    return (penalty if hit else 0.0), hit
+    # accel_lin_scale: penalty per m/s² of linear acceleration.
+    #   Gravity (~9.8 m/s²) is always present but approximately constant
+    #   during level flight → baseline penalty ≈ 0.08.  A sudden thrust
+    #   spike (+5 m/s² above gravity) adds ≈ 0.4 extra.
+    #   We subtract the gravity baseline before applying the penalty so
+    #   steady hover is not penalised. (See compute_reward for details.)
+    accel_lin_scale: float = 0.04
 
 
-def r_proximity(min_lidar_range: float,
-                threshold: float,
-                scale: float) -> float:
-    """Soft, graduated penalty as the vehicle approaches obstacles."""
-    if min_lidar_range >= threshold:
-        return 0.0
-    return -scale * (1.0 - min_lidar_range / threshold)
-
-
-def r_altitude(alt: float,
-               min_alt: float,
-               max_alt: float,
-               penalty: float) -> Tuple[float, bool]:
-    """Penalty + done flag for altitude violations."""
-    violated = alt < min_alt or alt > max_alt
-    return (penalty if violated else 0.0), violated
-
-
-def r_smoothness(action: np.ndarray,
-                 prev_action: np.ndarray,
-                 scale: float,
-                 max_delta: float) -> float:
-    """Penalise sudden large changes in action commands."""
-    if prev_action is None:
-        return 0.0
-    delta = np.abs(action - prev_action)
-    normalised = np.clip(delta / max_delta, 0.0, 1.0).mean()
-    return scale * normalised
-
-
-def r_heading(heading_error_rad: float, scale: float) -> float:
-    """Bonus for facing the goal direction. Max reward at 0 error."""
-    alignment = math.cos(heading_error_rad)   # 1.0 = perfect, -1.0 = opposite
-    return scale * max(0.0, alignment)
-
-
-def r_velocity_toward_goal(velocity: np.ndarray,
-                            goal_direction: np.ndarray,
-                            scale: float) -> float:
-    """Reward component for velocity aligned with goal direction."""
-    speed = np.linalg.norm(velocity)
-    if speed < 1e-4:
-        return 0.0
-    dir_norm = goal_direction / (np.linalg.norm(goal_direction) + 1e-8)
-    vel_norm = velocity / speed
-    alignment = float(np.dot(vel_norm, dir_norm))
-    return scale * max(0.0, alignment) * min(speed, 3.0) / 3.0
-
-
-def r_time(penalty: float) -> float:
-    return penalty
-
-
-# ──────────────────────────────────────────────
-# Aggregated compute_reward
-# ──────────────────────────────────────────────
+# ════════════════════════════════════════════════════════════
+# State dataclass
+# ════════════════════════════════════════════════════════════
 
 @dataclass
 class RewardState:
-    """Everything compute_reward needs; passed from env.py."""
-    position:        np.ndarray          # [x, y, z] ENU metres
-    velocity:        np.ndarray          # [vx, vy, vz] m/s
-    goal:            np.ndarray          # [x, y, z] ENU metres
-    lidar_ranges:    np.ndarray          # raw range array in metres
-    action:          np.ndarray          # current action [-1,1]^4
-    prev_action:     np.ndarray          # previous action (for smoothness)
-    prev_dist:       float               # distance to goal at previous step
-    heading_error:   float               # radians
+    position:         np.ndarray          # ENU [east, north, up]  m
+    velocity:         np.ndarray          # ENU [east, north, up]  m/s
+    goal:             np.ndarray          # ENU [east, north, up]  m
+    nearest_obstacle: float               # m
+    action:           np.ndarray          # [-1, 1]^4
+    prev_action:      np.ndarray
+    prev_dist:        Optional[float]     # None on first step
+    step:             int
+    roll:             float               # rad
+    pitch:            float               # rad
+    takeoff_alt:      float = 2.0         # m
 
+    # v16: physical motion data for acceleration penalty
+    # Pass np.zeros(3) if not available — term will be zero.
+    angular_velocity: np.ndarray = None   # rad/s, body frame (from odom)
+    lin_acceleration: np.ndarray = None   # m/s², ENU (from imu.delta_velocity/dt)
+
+    def __post_init__(self):
+        if self.angular_velocity is None:
+            self.angular_velocity = np.zeros(3, dtype=np.float32)
+        if self.lin_acceleration is None:
+            self.lin_acceleration = np.zeros(3, dtype=np.float32)
+
+
+# ════════════════════════════════════════════════════════════
+# Main reward function
+# ════════════════════════════════════════════════════════════
 
 def compute_reward(s: RewardState,
-                   cfg: RewardConfig) -> Tuple[float, bool, bool, bool, Dict[str, float]]:
-    """
-    Returns
-    -------
-    total_reward    : float
-    done            : bool  (episode should end)
-    goal_reached    : bool
-    collision       : bool
-    breakdown       : dict  (component → value, for logging)
-    """
+                   cfg: RewardConfig
+                   ) -> Tuple[float, bool, Dict[str, float]]:
+
     dist      = float(np.linalg.norm(s.goal - s.position))
     alt       = float(s.position[2])
-    min_range = float(np.min(s.lidar_ranges[s.lidar_ranges > 0.05])
-                      if np.any(s.lidar_ranges > 0.05) else cfg.collision_radius + 1.0)
+    limit_rad = math.radians(cfg.inversion_limit_deg)
 
-    goal_dir  = (s.goal - s.position).copy()
-    goal_dir[2] = 0.0   # only care about horizontal alignment for heading
+    # ── 1. Progress (distance-gated retreat, v15) ────────────
+    r_progress = 0.0
+    if s.prev_dist is not None:
+        delta = s.prev_dist - dist
+        if delta >= 0.0:
+            r_progress = cfg.progress_scale * delta / cfg.goal_norm
+        else:
+            # Blend: retreat_multiplier=1.0 near goal, full multiplier far
+            blend = min(
+                max(dist - cfg.retreat_free_radius, 0.0) /
+                max(cfg.goal_norm - cfg.retreat_free_radius, 1e-6),
+                1.0)
+            effective_mult = 1.0 + (cfg.retreat_multiplier - 1.0) * blend
+            r_progress = (cfg.progress_scale * delta / cfg.goal_norm
+                          * effective_mult)
 
-    done = False
+    # ── 2. Directional velocity bonus ────────────────────────
+    r_direction = 0.0
+    vel_2d = s.velocity[:2]
+    spd_2d = float(np.linalg.norm(vel_2d))
+    if spd_2d > cfg.direction_min_speed:
+        g_2d   = (s.goal - s.position)[:2]
+        g_norm = float(np.linalg.norm(g_2d))
+        if g_norm > 1e-6:
+            v_proj = float(np.dot(vel_2d, g_2d)) / g_norm
+            if v_proj > 0.0:
+                frac        = min(v_proj / cfg.direction_max_speed, 1.0)
+                r_direction = cfg.direction_scale * frac
 
-    # --- components ---
-    rw_progress  = r_progress(dist, s.prev_dist, cfg.progress_scale)
-    rw_goal, goal_reached = r_goal_reached(dist, cfg.goal_bonus, cfg.goal_radius)
-    rw_coll, collision    = r_collision(min_range, cfg.collision_penalty, cfg.collision_radius)
-    rw_prox      = r_proximity(min_range, cfg.proximity_threshold, cfg.proximity_scale)
-    rw_alt, alt_violated  = r_altitude(alt, cfg.min_alt, cfg.max_alt, cfg.alt_penalty)
-    rw_smooth    = r_smoothness(s.action, s.prev_action, cfg.smoothness_scale, cfg.max_action_delta)
-    rw_heading   = r_heading(s.heading_error, cfg.heading_scale)
-    rw_vel       = r_velocity_toward_goal(s.velocity[:3], goal_dir, cfg.velocity_scale)
-    rw_time      = r_time(cfg.time_penalty)
+    # ── 3. Command-space jerk penalty ────────────────────────
+    jerk   = float(np.linalg.norm(s.action - s.prev_action))
+    r_jerk = -cfg.jerk_scale * jerk
 
-    total = (rw_progress + rw_goal + rw_coll + rw_prox +
-             rw_alt + rw_smooth + rw_heading + rw_vel + rw_time)
+    # ── 4. Physical acceleration penalty (v16) ────────────────
+    # Angular rate penalty: directly penalises aggressive attitude changes.
+    # ||ω|| is the Euclidean norm of the body angular velocity vector.
+    ang_rate_norm = float(np.linalg.norm(s.angular_velocity))
 
-    done = goal_reached or collision or alt_violated
+    # Linear acceleration penalty: we subtract 9.81 m/s² (gravity, always
+    # present in the NED z-axis of the IMU) before computing the norm so
+    # that steady hover at constant altitude does not accumulate penalty.
+    # Any excess above gravity baseline represents thrust transients.
+    lin_acc  = s.lin_acceleration.copy().astype(np.float64)
+    # Subtract gravity magnitude from the vertical component
+    # (ENU: z is up, so gravity counteracts upward acceleration)
+    lin_acc[2] = max(abs(lin_acc[2]) - 9.81, 0.0)
+    lin_acc_norm = float(np.linalg.norm(lin_acc))
 
-    breakdown = {
-        'progress':   rw_progress,
-        'goal':       rw_goal,
-        'collision':  rw_coll,
-        'proximity':  rw_prox,
-        'altitude':   rw_alt,
-        'smoothness': rw_smooth,
-        'heading':    rw_heading,
-        'velocity':   rw_vel,
-        'time':       rw_time,
-        'total':      total,
-        'dist_to_goal': dist,
+    r_accel = (-cfg.accel_ang_scale * ang_rate_norm
+               -cfg.accel_lin_scale * lin_acc_norm)
+
+    # ── 5. Altitude-hold shaping ─────────────────────────────
+    alt_error   = abs(alt - s.takeoff_alt)
+    dist_weight = min(dist / cfg.goal_norm, 1.0)
+    r_alt_hold  = -cfg.alt_hold_scale * alt_error * dist_weight
+
+    # ── 6. Step penalty ───────────────────────────────────────
+    r_step = cfg.step_penalty
+
+    # ── 7. Terminal conditions ────────────────────────────────
+    goal_reached = dist < cfg.goal_radius
+
+    collision = (
+        s.step > cfg.skip_terminal_early_steps and
+        s.nearest_obstacle < cfg.collision_radius
+    )
+
+    inverted = (
+        abs(s.roll)  > limit_rad or
+        abs(s.pitch) > limit_rad
+    )
+
+    alt_violated = (
+        s.step > cfg.skip_terminal_early_steps and
+        (alt < cfg.min_alt or alt > cfg.max_alt)
+    )
+
+    done = goal_reached or collision or inverted or alt_violated
+
+    # ── 8. Terminal reward ────────────────────────────────────
+    r_terminal = 0.0
+    if goal_reached:
+        r_terminal = cfg.goal_bonus
+    elif collision or inverted or alt_violated:
+        r_terminal = cfg.crash_penalty
+
+    # ── Total ─────────────────────────────────────────────────
+    total = (r_progress + r_direction + r_jerk + r_accel
+             + r_alt_hold + r_step + r_terminal)
+
+    info: Dict[str, float] = {
+        'r_progress':  r_progress,
+        'r_direction': r_direction,
+        'r_jerk':      r_jerk,
+        'r_accel':     r_accel,
+        'r_alt_hold':  r_alt_hold,
+        'r_step':      r_step,
+        'r_terminal':  r_terminal,
+        'dist':        dist,
+        'alt':         alt,
+        'min_obs':     s.nearest_obstacle,
     }
 
-    return total, done, goal_reached, collision, breakdown
+    if goal_reached: info['goal_reached']  = 1.0
+    if collision:    info['collision']     = 1.0
+    if inverted:     info['inverted']      = 1.0
+    if alt_violated: info['alt_violation'] = 1.0
+
+    return float(total), bool(done), info
