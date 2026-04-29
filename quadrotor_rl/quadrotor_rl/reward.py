@@ -60,16 +60,20 @@ import numpy as np
 class RewardConfig:
     # ── Terminal geometry ──────────────────────────────────
     goal_radius:           float = 1.00
-    collision_radius:      float = 0.45
+    collision_radius:      float = 0.60   # early flag radius — ±30cm COM freedom
+    actual_collision_radius: float = 0.25  # physical contact zone (drone body only)
+    actual_crash_alt:        float = 0.50  # alt below this = actual crash (not min_alt)
     inversion_limit_deg:   float = 45.0
-    min_alt:               float = 0.20
+    min_alt:               float = 0.20   # terminal: below this = crash
+    low_alt_threshold:     float = 1.00   # penalty zone: below this = higher penalty
+    low_alt_penalty:       float = -2.0   # per-step penalty when below low_alt_threshold
     max_alt:               float = 8.0
 
     skip_terminal_early_steps: int = 10
 
     # ── Progress shaping ───────────────────────────────────
     progress_scale:     float = 80.0
-    goal_norm:          float = 6.0
+    goal_norm:          float = 8.0   # 6.0→8.0
 
     # Distance-gated retreat multiplier (v15)
     retreat_multiplier:   float = 2.0
@@ -77,18 +81,27 @@ class RewardConfig:
 
     # ── Terminal rewards ───────────────────────────────────
     goal_bonus:    float =  200.0
-    crash_penalty: float = -120.0
+    crash_penalty:        float =  -90.0  # early flag penalty (LIDAR < collision_radius)
+    actual_crash_penalty: float = -120.0  # physical crash penalty (overrides early flag)
+
+    # ── Proximity bonus ────────────────────────────────────
+    proximity_radius: float = 2.0   # m — bonus active inside this distance
+    proximity_scale:  float = 0.5   # max bonus per step at goal edge
 
     # ── Step penalty ───────────────────────────────────────
     step_penalty: float = -0.15
 
     # ── Directional velocity bonus ─────────────────────────
-    direction_scale:     float = 1.50
+    direction_scale:     float = 0.80  # 1.5→0.8
     direction_min_speed: float = 0.08
     direction_max_speed: float = 1.0
 
     # ── Altitude-hold shaping ──────────────────────────────
-    alt_hold_scale: float = 3.0
+    alt_hold_scale: float = 1.0   # 3.0→1.0
+
+    # ── Proximity bonus ────────────────────────────────────
+    proximity_radius: float = 2.0
+    proximity_bonus:  float = 0.5
 
     # ── Command-space jerk penalty ─────────────────────────
     jerk_scale: float = 0.10
@@ -109,7 +122,7 @@ class RewardConfig:
     #   spike (+5 m/s² above gravity) adds ≈ 0.4 extra.
     #   We subtract the gravity baseline before applying the penalty so
     #   steady hover is not penalised. (See compute_reward for details.)
-    accel_lin_scale: float = 0.04
+    accel_lin_scale: float = 0.02   # 0.04→0.02
 
 
 # ════════════════════════════════════════════════════════════
@@ -183,6 +196,14 @@ def compute_reward(s: RewardState,
                 frac        = min(v_proj / cfg.direction_max_speed, 1.0)
                 r_direction = cfg.direction_scale * frac
 
+    # ── 2b. Proximity bonus (inside proximity_radius of goal) ──
+    # Strengthens gradient signal during final approach.
+    # Scales from 0 at proximity_radius to proximity_scale at goal edge.
+    r_proximity = 0.0
+    if dist < cfg.proximity_radius:
+        frac        = 1.0 - (dist / cfg.proximity_radius)
+        r_proximity = cfg.proximity_scale * frac
+
     # ── 3. Command-space jerk penalty ────────────────────────
     jerk   = float(np.linalg.norm(s.action - s.prev_action))
     r_jerk = -cfg.jerk_scale * jerk
@@ -200,7 +221,7 @@ def compute_reward(s: RewardState,
     # Subtract gravity magnitude from the vertical component
     # (ENU: z is up, so gravity counteracts upward acceleration)
     lin_acc[2] = max(abs(lin_acc[2]) - 9.81, 0.0)
-    lin_acc_norm = float(np.linalg.norm(lin_acc))
+    lin_acc_norm = min(float(np.linalg.norm(lin_acc)), 20.0)
 
     r_accel = (-cfg.accel_ang_scale * ang_rate_norm
                -cfg.accel_lin_scale * lin_acc_norm)
@@ -210,22 +231,46 @@ def compute_reward(s: RewardState,
     dist_weight = min(dist / cfg.goal_norm, 1.0)
     r_alt_hold  = -cfg.alt_hold_scale * alt_error * dist_weight
 
+    # ── 5c. Proximity bonus (inside 2m of goal) ──────────
+    r_proximity = 0.0
+    if dist < cfg.proximity_radius:
+        r_proximity = cfg.proximity_bonus * (1.0 - dist / cfg.proximity_radius)
+
+    # ── 5b. Low altitude penalty (below 1.0m, above actual_crash_alt) ──
+    # Does not terminate the episode — just penalises strongly per step
+    # to discourage the drone from flying under obstacles.
+    r_low_alt = 0.0
+    if alt < cfg.low_alt_threshold and alt >= cfg.actual_crash_alt:
+        r_low_alt = cfg.low_alt_penalty
+
     # ── 6. Step penalty ───────────────────────────────────────
     r_step = cfg.step_penalty
 
     # ── 7. Terminal conditions ────────────────────────────────
     goal_reached = dist < cfg.goal_radius
 
-    collision = (
+    # Two-tier crash detection:
+    # Early flag  — LIDAR < collision_radius (0.60m): -90 penalty
+    # Actual crash — LIDAR < actual_collision_radius (0.25m)
+    #                OR alt < actual_crash_alt (0.50m): -120 penalty (overrides)
+    early_collision = (
         s.step > cfg.skip_terminal_early_steps and
         s.nearest_obstacle < cfg.collision_radius
     )
+    actual_crash = (
+        s.step > cfg.skip_terminal_early_steps and
+        (s.nearest_obstacle < cfg.actual_collision_radius or
+         alt < cfg.actual_crash_alt)
+    )
+    collision = early_collision or actual_crash
 
     inverted = (
         abs(s.roll)  > limit_rad or
         abs(s.pitch) > limit_rad
     )
 
+    # alt_violated uses min_alt (0.20m) and max_alt (8.0m) for reward shaping only.
+    # actual_crash_alt (0.50m) is the crash detection threshold handled above.
     alt_violated = (
         s.step > cfg.skip_terminal_early_steps and
         (alt < cfg.min_alt or alt > cfg.max_alt)
@@ -237,19 +282,26 @@ def compute_reward(s: RewardState,
     r_terminal = 0.0
     if goal_reached:
         r_terminal = cfg.goal_bonus
-    elif collision or inverted or alt_violated:
+    elif actual_crash:
+        # Physical crash — overrides early flag penalty
+        r_terminal = cfg.actual_crash_penalty
+    elif early_collision or inverted or alt_violated:
+        # Early flag or attitude/altitude violation
         r_terminal = cfg.crash_penalty
 
     # ── Total ─────────────────────────────────────────────────
     total = (r_progress + r_direction + r_jerk + r_accel
-             + r_alt_hold + r_step + r_terminal)
+             + r_alt_hold + r_low_alt + r_proximity + r_step + r_terminal)
 
     info: Dict[str, float] = {
         'r_progress':  r_progress,
         'r_direction': r_direction,
+        'r_proximity': r_proximity,
         'r_jerk':      r_jerk,
         'r_accel':     r_accel,
         'r_alt_hold':  r_alt_hold,
+        'r_low_alt':   r_low_alt,
+        'r_proximity': r_proximity,
         'r_step':      r_step,
         'r_terminal':  r_terminal,
         'dist':        dist,
@@ -257,8 +309,10 @@ def compute_reward(s: RewardState,
         'min_obs':     s.nearest_obstacle,
     }
 
-    if goal_reached: info['goal_reached']  = 1.0
-    if collision:    info['collision']     = 1.0
+    if goal_reached:     info['goal_reached']    = 1.0
+    if early_collision:  info['early_collision'] = 1.0
+    if actual_crash:     info['actual_crash']    = 1.0
+    if collision:        info['collision']       = 1.0
     if inverted:     info['inverted']      = 1.0
     if alt_violated: info['alt_violation'] = 1.0
 

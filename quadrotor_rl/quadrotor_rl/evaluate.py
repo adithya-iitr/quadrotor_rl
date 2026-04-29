@@ -1,129 +1,144 @@
 """
-evaluate.py  –  Load a trained SAC/PPO model and run evaluation episodes
-=========================================================================
-Usage:
-    python evaluate.py --model rl_models/sac_final.zip \\
-                       --vecnorm rl_models/sac_vecnorm.pkl \\
-                       --episodes 20 \\
-                       --goal 5.0 0.0 2.0
+eval.py — Deterministic policy evaluation
+==========================================
+Runs the trained policy with no exploration noise and reports
+goal reaching rate, path quality, and obstacle statistics.
+
+Usage
+  python eval.py --model ~/lbp_ws/rl_models/sac_final.zip
+  python eval.py --model ~/lbp_ws/rl_models/sac_final.zip --episodes 20
+  python eval.py --model ~/lbp_ws/rl_models/sac_final.zip --has-obstacles
 """
 
 import argparse
 import time
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 import rclpy
 
-from stable_baselines3 import SAC, PPO
-from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+from stable_baselines3 import SAC
+from stable_baselines3.common.monitor import Monitor
 
 from quadrotor_rl.env import QuadrotorEnv
 
-
-ROOT       = Path(__file__).resolve().parents[3]
-MODELS_DIR = ROOT / 'rl_models'
+MODELS_DIR = Path.home() / 'lbp_ws' / 'rl_models'
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description='Evaluate a trained quadrotor RL agent')
-    p.add_argument('--model',    type=str, required=True,
-                   help='Path to model .zip')
-    p.add_argument('--vecnorm',  type=str, default=None,
-                   help='Path to VecNormalize .pkl (optional)')
-    p.add_argument('--algo',     type=str, default='sac', choices=['sac', 'ppo'])
-    p.add_argument('--episodes', type=int, default=10)
-    p.add_argument('--goal',     type=float, nargs=3, default=[5.0, 0.0, 2.0],
-                   metavar=('X', 'Y', 'Z'))
-    p.add_argument('--deterministic', action='store_true', default=True)
+    p = argparse.ArgumentParser()
+    p.add_argument('--model',         default=str(MODELS_DIR / 'sac_final.zip'))
+    p.add_argument('--goal',          type=float, nargs=3, default=[5.0, 3.0, 2.0])
+    p.add_argument('--episodes',      type=int,   default=20)
+    p.add_argument('--has-obstacles', action='store_true', default=False)
     return p.parse_args()
 
 
-def make_eval_env(goal, vecnorm_path: Optional[str] = None):
-    env = DummyVecEnv([lambda: QuadrotorEnv(goal=tuple(goal))])
-    if vecnorm_path:
-        env = VecNormalize.load(vecnorm_path, env)
-        env.training   = False
-        env.norm_reward = False
-    return env
+def main():
+    args = parse_args()
 
-
-def run_evaluation(args):
     if not rclpy.ok():
         rclpy.init()
 
-    AlgoCls = SAC if args.algo == 'sac' else PPO
-    env     = make_eval_env(args.goal, args.vecnorm)
-    model   = AlgoCls.load(args.model, env=env)
+    print()
+    print('=' * 60)
+    print(f'  Quadrotor RL — Deterministic Evaluation')
+    print(f'  Model    : {args.model}')
+    print(f'  Goal     : {tuple(args.goal)}')
+    print(f'  Episodes : {args.episodes}')
+    print(f'  Obstacles: {"YES" if args.has_obstacles else "NO"}')
+    print(f'  Mode     : deterministic (no exploration noise)')
+    print('=' * 60)
 
-    print(f'\n{"="*55}')
-    print(f'  Model       : {args.model}')
-    print(f'  Algorithm   : {args.algo.upper()}')
-    print(f'  Goal        : {args.goal}')
-    print(f'  Episodes    : {args.episodes}')
-    print(f'  Deterministic: {args.deterministic}')
-    print(f'{"="*55}\n')
+    env = Monitor(
+        QuadrotorEnv(
+            goal=tuple(args.goal),
+            has_obstacles=args.has_obstacles,
+        ),
+        str(MODELS_DIR / 'eval_monitor')
+    )
 
+    model = SAC.load(args.model, env=env)
+    print(f'\nModel loaded ✓\n')
+
+    # ── Per-episode stats ──────────────────────────────────────
     results = []
 
-    for ep in range(args.episodes):
-        obs   = env.reset()
-        done  = False
+    for ep in range(1, args.episodes + 1):
+        obs, _ = env.reset()
+        done = truncated = False
         ep_reward    = 0.0
         ep_steps     = 0
-        goal_reached = False
-        collision    = False
-        t_start      = time.time()
+        min_obstacle = 12.0
+        final_dist   = None
+        outcome      = 'timeout'
 
-        while not done:
-            action, _ = model.predict(obs, deterministic=args.deterministic)
-            obs, reward, done, info = env.step(action)
-            ep_reward += float(reward[0])
-            ep_steps  += 1
+        while not (done or truncated):
+            action, _ = model.predict(obs, deterministic=True)
+            obs, reward, done, truncated, info = env.step(action)
+            ep_reward    += reward
+            ep_steps     += 1
+            min_obstacle  = min(min_obstacle, float(info.get('min_obs', 12.0)))
 
-            if isinstance(info, list):
-                info = info[0]
-            if info.get('goal_reached'):
-                goal_reached = True
-            if info.get('collision'):
-                collision = True
+        final_dist = float(info.get('dist', 0.0))
 
-        ep_time = time.time() - t_start
+        if info.get('goal_reached'):
+            outcome = 'GOAL REACHED'
+        elif info.get('actual_crash'):
+            outcome = 'CRASH'
+        elif info.get('early_collision'):
+            outcome = 'near-crash'
+        elif info.get('inverted'):
+            outcome = 'flipped'
+        elif info.get('alt_violation'):
+            outcome = 'alt violation'
+        else:
+            outcome = 'timeout'
 
-        result = {
-            'episode':      ep + 1,
-            'reward':       round(ep_reward, 2),
-            'steps':        ep_steps,
-            'goal_reached': goal_reached,
-            'collision':    collision,
-            'time_s':       round(ep_time, 1),
-        }
-        results.append(result)
+        results.append({
+            'reward':   ep_reward,
+            'steps':    ep_steps,
+            'dist':     final_dist,
+            'min_obs':  min_obstacle,
+            'outcome':  outcome,
+        })
 
-        status = ('✓ GOAL' if goal_reached
-                  else '✗ CRASH' if collision
-                  else '— TIMEOUT')
-        print(f'  EP {ep+1:3d}  {status:10s}  '
-              f'reward={ep_reward:8.1f}  steps={ep_steps:5d}  '
-              f't={ep_time:.1f}s')
+        print(f'  ep {ep:3d}  reward={ep_reward:+7.1f}  '
+              f'steps={ep_steps:4d}  dist={final_dist:.2f}m  '
+              f'nearest={min_obstacle:.2f}m  {outcome}')
 
-    # ── Summary ──────────────────────────────────
-    rewards       = [r['reward'] for r in results]
-    success_rate  = sum(r['goal_reached'] for r in results) / len(results)
-    collision_rate = sum(r['collision'] for r in results) / len(results)
+    # ── Summary ────────────────────────────────────────────────
+    n           = len(results)
+    n_goal      = sum(1 for r in results if r['outcome'] == 'GOAL REACHED')
+    n_crash     = sum(1 for r in results if 'crash' in r['outcome'].lower()
+                      or 'near' in r['outcome'])
+    n_timeout   = sum(1 for r in results if r['outcome'] == 'timeout')
+    avg_reward  = float(np.mean([r['reward']  for r in results]))
+    avg_dist    = float(np.mean([r['dist']    for r in results]))
+    avg_nearest = float(np.mean([r['min_obs'] for r in results]))
+    avg_steps   = float(np.mean([r['steps']   for r in results]))
 
-    print(f'\n{"─"*55}')
-    print(f'  Success rate  : {success_rate*100:.1f}%')
-    print(f'  Collision rate: {collision_rate*100:.1f}%')
-    print(f'  Reward  mean  : {np.mean(rewards):.1f} ± {np.std(rewards):.1f}')
-    print(f'  Reward  range : [{min(rewards):.1f}, {max(rewards):.1f}]')
-    print(f'{"─"*55}\n')
+    goal_rewards = [r['reward'] for r in results if r['outcome'] == 'GOAL REACHED']
+    goal_steps   = [r['steps']  for r in results if r['outcome'] == 'GOAL REACHED']
+
+    print()
+    print('=' * 60)
+    print(f'  EVALUATION SUMMARY  ({n} episodes, deterministic)')
+    print('-' * 60)
+    print(f'  Goal reached     : {n_goal}/{n}  ({100*n_goal/n:.1f}%)')
+    print(f'  Crashed/near     : {n_crash}/{n}  ({100*n_crash/n:.1f}%)')
+    print(f'  Timed out        : {n_timeout}/{n}  ({100*n_timeout/n:.1f}%)')
+    print(f'  Avg reward       : {avg_reward:+.1f}')
+    print(f'  Avg final dist   : {avg_dist:.2f}m')
+    print(f'  Avg nearest obs  : {avg_nearest:.2f}m')
+    print(f'  Avg episode len  : {avg_steps:.0f} steps')
+    if goal_rewards:
+        print(f'  Avg reward (goal): {float(np.mean(goal_rewards)):+.1f}')
+        print(f'  Avg steps (goal) : {float(np.mean(goal_steps)):.0f}')
+    print('=' * 60)
 
     env.close()
-    return results
 
 
 if __name__ == '__main__':
-    args = parse_args()
-    run_evaluation(args)
+    main()

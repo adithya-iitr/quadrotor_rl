@@ -41,9 +41,9 @@ from quadrotor_rl_msgs.msg import Action, Reward
 from quadrotor_rl.reward import RewardConfig, RewardState, compute_reward
 
 # ── Observation / action ─────────────────────────────────────────────
-LIDAR_RAYS      = 360
+LIDAR_RAYS      = 120   # downsampled from 1080 rays (every 9th) - 3 deg resolution
 MAX_LIDAR_RANGE = 12.0
-OBS_DIM         = 391
+OBS_DIM         = 151   # 16 nav + 120 LIDAR + 15 goal/action/state
 ACT_DIM         = 4
 GOAL_NORM       = 6.0
 
@@ -59,8 +59,18 @@ MAX_EP_STEPS_CAP = 600
 STEPS_PER_METER  = 100
 
 # ── Terminal bounds ───────────────────────────────────────────────────
-MIN_ALT = 0.20
+MIN_ALT = 0.20   # reward shaping only — not crash detection
 MAX_ALT = 8.0
+
+# ── Recovery loop ─────────────────────────────────────────────────────
+RECOVERY_ALT        = 4.5   # rise to this altitude during Tier 1 (above all obstacles MAX_HEIGHT=4m)
+RECOVERY_TRANSIT_ALT = 4.5   # altitude for horizontal translation to origin
+RECOVERY_HOLD_SEC   = 3.0   # hold at (0,0,2m) before RL resumes
+RECOVERY_SETTLE_SEC = 2.5   # hold current position after timeout before rising
+RECOVERY_CLEAR_DIST = 1.0   # move this far away from nearest obstacle before rising
+RECOVERY_RISE_TIMEOUT = 30.0  # Tier 1 timeout: raised to 30s (climb through obstacle field)
+ACTUAL_CRASH_ALT    = 0.50  # below this = actual crash detected in env
+FLIP_LIMIT_DEG      = 45.0  # attitude limit for flip detection in reset
 
 # ── Takeoff ───────────────────────────────────────────────────────────
 TAKEOFF_ALT          = 2.0
@@ -314,6 +324,19 @@ class QuadrotorRLNode(Node):
 # ═══════════════════════════════════════════════════════════════════════
 
 def build_observation(odom, imu, lidar, goal, last_action):
+    # Obs layout (151D):
+    # [0:3]    position ENU
+    # [3:7]    quaternion
+    # [7:10]   velocity ENU
+    # [10:13]  angular velocity
+    # [13:16]  IMU delta-velocity
+    # [16:136] 120 LIDAR rays (uniform 360deg, 3deg res, downsampled from 1080)
+    #          Guarantees 2+ rays on every 0.4m obstacle at 4m range.
+    # [136:139] goal unit vector
+    # [139]    norm distance
+    # [140]    heading error
+    # [141:145] last action
+    # [145] spd_h  [146] spd_v  [147] alt  [148] roll  [149] pitch  [150] nearest
     obs = np.zeros(OBS_DIM, dtype=np.float32)
     nearest = MAX_LIDAR_RANGE
 
@@ -327,35 +350,40 @@ def build_observation(odom, imu, lidar, goal, last_action):
     if lidar is not None:
         r = np.array(lidar.ranges, dtype=np.float32)
         r = np.where(np.isfinite(r) & (r > 0.01), r, MAX_LIDAR_RANGE)
-        valid = r[r < MAX_LIDAR_RANGE]
+        # Uniform downsample: take every 9th ray from 1080 raw rays
+        # gives true 360deg coverage at 3deg resolution.
+        # Guarantees 2+ rays on every 0.4m obstacle at 4m detection range.
+        # Previous code used r[:360] which was only a 120deg arc (bug fixed).
+        step = max(1, len(r) // LIDAR_RAYS)
+        r_down = r[::step][:LIDAR_RAYS]
+        valid = r_down[r_down < MAX_LIDAR_RANGE]
         nearest = float(valid.min()) if len(valid) else MAX_LIDAR_RANGE
-        n = min(len(r), LIDAR_RAYS)
-        obs[16:16+n] = np.clip(r[:n], 0, MAX_LIDAR_RANGE) / MAX_LIDAR_RANGE
+        obs[16:16+len(r_down)] = np.clip(r_down, 0, MAX_LIDAR_RANGE) / MAX_LIDAR_RANGE
     if odom is not None:
         pos   = np.array([odom.position[1], odom.position[0], -odom.position[2]], np.float32)
         delta = goal - pos
         dist  = float(np.linalg.norm(delta))
-        obs[376:379] = delta / (dist + 1e-6)
-        obs[379] = min(dist / GOAL_NORM, 1.0)
+        obs[136:139] = delta / (dist + 1e-6)
+        obs[139]     = min(dist / GOAL_NORM, 1.0)
         vel2d = np.array([odom.velocity[1], odom.velocity[0]], np.float32)
         g2d   = delta[:2]
         if np.linalg.norm(vel2d) > 0.1:
-            obs[380] = math.atan2(
+            obs[140] = math.atan2(
                 vel2d[0]*g2d[1]-vel2d[1]*g2d[0],
                 float(np.dot(vel2d, g2d))) / math.pi
-    obs[381:385] = last_action
+    obs[141:145] = last_action
     if odom is not None:
         alt   = -odom.position[2]
         spd_h = math.sqrt(odom.velocity[0]**2 + odom.velocity[1]**2)
         q     = odom.q
         roll  = math.atan2(2*(q[0]*q[1]+q[2]*q[3]), 1-2*(q[1]**2+q[2]**2))
         pitch = math.asin(max(-1.0, min(1.0, 2*(q[0]*q[2]-q[3]*q[1]))))
-        obs[385] = min(spd_h/5.0, 1.0)
-        obs[386] = min(abs(odom.velocity[2])/3.0, 1.0)
-        obs[387] = min(max(alt, 0.0)/MAX_ALT, 1.0)
-        obs[388] = roll/math.pi
-        obs[389] = pitch/math.pi
-        obs[390] = nearest/MAX_LIDAR_RANGE
+        obs[145] = min(spd_h/5.0, 1.0)
+        obs[146] = min(abs(odom.velocity[2])/3.0, 1.0)
+        obs[147] = min(max(alt, 0.0)/MAX_ALT, 1.0)
+        obs[148] = roll/math.pi
+        obs[149] = pitch/math.pi
+        obs[150] = nearest/MAX_LIDAR_RANGE
     return obs, nearest
 
 
@@ -367,12 +395,13 @@ class QuadrotorEnv(gym.Env):
     metadata = {'render_modes': ['human']}
 
     def __init__(self, goal=(5.0, 0.0, 2.0), render_mode=None,
-                 random_goal=False, reward_cfg=None):
+                 random_goal=False, reward_cfg=None, has_obstacles=True):
         super().__init__()
-        self.goal_default = np.array(goal, dtype=np.float32)
-        self.goal         = self.goal_default.copy()
-        self.random_goal  = random_goal
-        self.reward_cfg   = reward_cfg or RewardConfig()
+        self.goal_default  = np.array(goal, dtype=np.float32)
+        self.goal          = self.goal_default.copy()
+        self.random_goal   = random_goal
+        self.reward_cfg    = reward_cfg or RewardConfig()
+        self.has_obstacles = has_obstacles
 
         self.observation_space = spaces.Box(
             low=-np.inf, high=np.inf, shape=(OBS_DIM,), dtype=np.float32)
@@ -796,6 +825,231 @@ class QuadrotorEnv(gym.Env):
 
     # ── Full episode reset ─────────────────────────────────────────────
 
+    def _tier1_reset(self, timed_out=False):
+        """
+        Fast airborne reset. PX4 stays armed throughout.
+
+        Empty world (has_obstacles=False):
+          Fly directly to (0,0,2m) and hold. ~10s total.
+
+        Obstacle world (has_obstacles=True):
+          1. [timeout only] Settle + nudge away from nearest obstacle
+          2. Check OFFBOARD active — re-engage if needed
+          3. Rise to RECOVERY_ALT (4.5m) at current X,Y
+          4. Translate horizontally to (0,0,4.5m)
+          5. Descend to 2m, hold RECOVERY_HOLD_SEC
+        """
+        self._rl_active = False
+        self._log("╔══ TIER 1 RESET ══╗")
+
+        pos_now = self._node.get_pos_enu()
+        cur_x = float(pos_now[0]) if pos_now is not None else 0.0
+        cur_y = float(pos_now[1]) if pos_now is not None else 0.0
+
+        # ── OFFBOARD check ─────────────────────────────────────────────
+        if not self._node.is_offboard():
+            self._log("  OFFBOARD lost — re-engaging...")
+            self._node.set_offboard_mode()
+            t_ob = time.time()
+            while time.time() - t_ob < 5.0:
+                self._node.heartbeat_position()
+                self._node.send_position_setpoint(cur_x, cur_y,
+                                                   self._node.get_alt() or TAKEOFF_ALT)
+                time.sleep(0.05); self._spin(2)
+                if self._node.is_offboard():
+                    self._log("  OFFBOARD re-engaged ✓"); break
+            else:
+                self._log("  OFFBOARD re-engage failed — escalating to Tier 2")
+                return False
+
+        # ── EMPTY WORLD: fly directly to origin at 2m ─────────────────
+        if not self.has_obstacles:
+            self._log("  Empty world — flying direct to (0,0,2m)...")
+            t_direct = time.time()
+            while time.time() - t_direct < 20.0:
+                self._node.heartbeat_position()
+                self._node.send_position_setpoint(0.0, 0.0, TAKEOFF_ALT)
+                time.sleep(0.04); self._spin(1)
+                pos = self._node.get_pos_enu()
+                if pos is not None:
+                    err = math.sqrt(pos[0]**2 + pos[1]**2
+                                    + (pos[2]-TAKEOFF_ALT)**2)
+                    if err < 0.25:
+                        break
+            t_hold = time.time()
+            while time.time() - t_hold < RECOVERY_HOLD_SEC:
+                self._node.heartbeat_position()
+                self._node.send_position_setpoint(0.0, 0.0, TAKEOFF_ALT)
+                time.sleep(0.04); self._spin(1)
+            self._log("╚══ TIER 1 RESET COMPLETE ══╝")
+            return True
+
+        # ── OBSTACLE WORLD ─────────────────────────────────────────────
+
+        # Step 0: settle + nudge (timeout case only)
+        if timed_out:
+            t_settle = time.time()
+            while time.time() - t_settle < RECOVERY_SETTLE_SEC:
+                self._node.heartbeat_position()
+                self._node.send_position_setpoint(cur_x, cur_y,
+                                                   self._node.get_alt() or TAKEOFF_ALT)
+                time.sleep(0.04); self._spin(1)
+
+            with self._node._lock:
+                lidar = self._node.lidar
+            if lidar is not None:
+                ranges = np.array(lidar.ranges, dtype=np.float32)
+                ranges = np.where(np.isfinite(ranges) & (ranges > 0.01),
+                                  ranges, MAX_LIDAR_RANGE)
+                nearest_idx  = int(np.argmin(ranges))
+                nearest_dist = float(ranges[nearest_idx])
+                if nearest_dist < 1.5:
+                    sensor_angle = (lidar.angle_min
+                                    + nearest_idx * lidar.angle_increment)
+                    world_angle  = sensor_angle + self._node.get_yaw()
+                    nudge_x = cur_x - RECOVERY_CLEAR_DIST * math.cos(world_angle)
+                    nudge_y = cur_y - RECOVERY_CLEAR_DIST * math.sin(world_angle)
+                    self._log(f"  Nudging away from obstacle at {nearest_dist:.2f}m "
+                              f"(world {math.degrees(world_angle):.0f}°)...")
+                    t_nudge = time.time()
+                    while time.time() - t_nudge < 5.0:
+                        self._node.heartbeat_position()
+                        self._node.send_position_setpoint(
+                            nudge_x, nudge_y,
+                            self._node.get_alt() or TAKEOFF_ALT)
+                        time.sleep(0.04); self._spin(1)
+                        pos_n = self._node.get_pos_enu()
+                        if pos_n is not None:
+                            if math.sqrt((pos_n[0]-nudge_x)**2 +
+                                         (pos_n[1]-nudge_y)**2) < 0.3:
+                                break
+                    pos_now = self._node.get_pos_enu()
+                    cur_x = float(pos_now[0]) if pos_now is not None else nudge_x
+                    cur_y = float(pos_now[1]) if pos_now is not None else nudge_y
+
+        # Step 1: rise to 4.5m at current X,Y (clears all obstacles)
+        self._log(f"  Rising to {RECOVERY_ALT}m...")
+        t0 = time.time()
+        while time.time() - t0 < RECOVERY_RISE_TIMEOUT:
+            self._node.heartbeat_position()
+            self._node.send_position_setpoint(cur_x, cur_y, RECOVERY_ALT)
+            time.sleep(0.04); self._spin(1)
+            alt = self._node.get_alt()
+            if alt is not None and alt >= RECOVERY_ALT - 0.3:
+                break
+        else:
+            alt = self._node.get_alt() or 0.0
+            rp  = self._node.get_roll_pitch()
+            flipped = (rp is not None and
+                       (abs(rp[0]) > math.radians(FLIP_LIMIT_DEG) or
+                        abs(rp[1]) > math.radians(FLIP_LIMIT_DEG)))
+            grounded = alt < ACTUAL_CRASH_ALT
+            if flipped or grounded:
+                self._log("  Stuck/flipped — attempting flip recovery...")
+                recovered = self._flip_recovery()
+                return recovered  # False → Tier 2
+
+        # Step 2: translate to (0,0,4.5m) above all obstacles
+        t1 = time.time()
+        while time.time() - t1 < 20.0:
+            self._node.heartbeat_position()
+            self._node.send_position_setpoint(0.0, 0.0, RECOVERY_ALT)
+            time.sleep(0.04); self._spin(1)
+            pos = self._node.get_pos_enu()
+            if pos is not None:
+                if math.sqrt(pos[0]**2 + pos[1]**2) < 0.3:
+                    break
+
+        # Step 3: descend to 2m
+        t2 = time.time()
+        while time.time() - t2 < 20.0:
+            self._node.heartbeat_position()
+            self._node.send_position_setpoint(0.0, 0.0, TAKEOFF_ALT)
+            time.sleep(0.04); self._spin(1)
+            alt = self._node.get_alt()
+            if alt is not None and abs(alt - TAKEOFF_ALT) < 0.2:
+                break
+
+        # Step 4: hold before RL
+        t3 = time.time()
+        while time.time() - t3 < RECOVERY_HOLD_SEC:
+            self._node.heartbeat_position()
+            self._node.send_position_setpoint(0.0, 0.0, TAKEOFF_ALT)
+            time.sleep(0.04); self._spin(1)
+
+        self._log("╚══ TIER 1 RESET COMPLETE ══╝")
+        return True
+
+    def _flip_recovery(self):
+        """
+        Recovery for flipped/grounded drone when Tier 1 rise fails.
+
+        Strategy (up to 3 attempts):
+          1. Teleport to origin upright (identity quaternion)
+          2. Immediately send strong upward position setpoint
+          3. Wait up to 10s for alt > 1.0m (airborne confirmation)
+          4. If airborne → proceed with normal Tier 1 climb sequence
+
+        Bypasses disarm/land entirely — teleport resets pose,
+        immediate position command gets drone airborne before
+        physics can cause another flip.
+        Falls through to _full_reset() only if all 3 attempts fail.
+        """
+        MAX_FLIP_ATTEMPTS = 3
+        self._log("  ╔══ FLIP RECOVERY (teleport+takeoff loop) ══╗")
+
+        for attempt in range(1, MAX_FLIP_ATTEMPTS + 1):
+            self._log(f"  Attempt {attempt}/{MAX_FLIP_ATTEMPTS}: teleporting upright...")
+
+            # Step 1: teleport to origin, upright orientation
+            req = (f'name: "{GZ_DRONE_NAME}", '
+                   f'position: {{x: 0.0, y: 0.0, z: 0.1}}, '
+                   f'orientation: {{x: 0.0, y: 0.0, z: 0.0, w: 1.0}}')
+            try:
+                r = subprocess.run(
+                    ['gz', 'service', '-s', f'/world/{GZ_WORLD_NAME}/set_pose',
+                     '--reqtype', 'gz.msgs.Pose', '--reptype', 'gz.msgs.Boolean',
+                     '--timeout', '2000', '--req', req],
+                    capture_output=True, text=True, timeout=4.0)
+                ok = r.returncode == 0 and 'data: true' in r.stdout
+                self._log(f"  Teleport {'OK ✓' if ok else 'FAILED'}")
+            except Exception as e:
+                self._log(f"  Teleport exception: {e}")
+
+            time.sleep(0.3); self._spin(10)
+
+            # Step 2: immediately send strong upward position setpoint
+            # Keep OFFBOARD heartbeat going — do not try to disarm
+            self._log("  Sending upward position command (0,0,2m)...")
+            t_up = time.time()
+            airborne = False
+            while time.time() - t_up < 10.0:
+                self._node.heartbeat_position()
+                self._node.send_position_setpoint(0.0, 0.0, TAKEOFF_ALT)
+                time.sleep(0.04); self._spin(1)
+                alt = self._node.get_alt()
+                if alt is not None and alt > 1.0:
+                    self._log(f"  Airborne at {alt:.2f}m ✓")
+                    airborne = True
+                    break
+
+            if airborne:
+                # Step 3: hold at 2m then resume normal Tier 1 flow
+                self._log(f"  Holding {RECOVERY_HOLD_SEC}s before RL...")
+                t_hold = time.time()
+                while time.time() - t_hold < RECOVERY_HOLD_SEC:
+                    self._node.heartbeat_position()
+                    self._node.send_position_setpoint(0.0, 0.0, TAKEOFF_ALT)
+                    time.sleep(0.04); self._spin(1)
+                self._log("  ╚══ FLIP RECOVERY COMPLETE ══╝")
+                return True
+
+            self._log(f"  Attempt {attempt} failed — drone still grounded")
+            time.sleep(2.0); self._spin(20)
+
+        self._log("  ╚══ FLIP RECOVERY FAILED — escalating to full reset ══╝")
+        return False
+
     def _full_reset(self):
         """
         land → disarm → teleport → EKF settle → takeoff.
@@ -853,6 +1107,7 @@ class QuadrotorEnv(gym.Env):
 
         self._step         = 0
         self._ep_done      = False
+        self._ep_timed_out = False
         self._prev_dist    = None
         self._prev_action  = np.zeros(ACT_DIM, np.float32)
         self._smoothed_act = np.zeros(ACT_DIM, np.float32)
@@ -872,8 +1127,15 @@ class QuadrotorEnv(gym.Env):
             if alt < TAKEOFF_VALID_MIN:
                 self._log(f'  Initial takeoff only {alt:.2f}m — full reset')
                 self._full_reset()
-        else:
-            self._full_reset()
+        elif self._we_armed:
+            # Try Tier 1 fast recovery first (drone stays armed)
+            # Pass timed_out=True so the recovery loop knows to
+            # settle and nudge before rising (drone is airborne at episode end)
+            tier1_ok = self._tier1_reset(timed_out=self._ep_timed_out)
+            if not tier1_ok:
+                # Tier 1 failed (flip or stuck) — fall back to Tier 2 full reset
+                self._log('Tier 1 failed — escalating to Tier 2 (full reset)')
+                self._full_reset()
 
         obs, _, odom, _ = self._obs_and_nearest()
         if odom is not None:
@@ -947,8 +1209,9 @@ class QuadrotorEnv(gym.Env):
         truncated = self._step >= self._max_ep_steps
 
         if done or truncated:
-            self._ep_done   = True
-            self._rl_active = False
+            self._ep_done    = True
+            self._rl_active  = False
+            self._ep_timed_out = truncated and not done  # True = timeout, False = crash
 
         self._publish_reward(info)
         return obs, reward, done, truncated, info
